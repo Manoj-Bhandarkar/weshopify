@@ -4,7 +4,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class CustomerController {
@@ -14,12 +13,9 @@ public class CustomerController {
 	}
 
 	@RequestMapping(value={"/customer"}, method = RequestMethod.POST)
-	public String viewCustomerDetails(@RequestParam String userName, @RequestParam String email,
-			@RequestParam String mobileNumber, @RequestParam String password) {
-		System.out.println("name: "+userName);
-		System.out.println("email: "+email);
-		System.out.println("mobile: "+mobileNumber);
-		System.out.println("password: "+password);
+	public String viewCustomerDetails(CustomerBean customer) {
+		System.out.println("name: "+customer.getUserName());
+		System.out.println("email: "+customer.toString());
 		
 		return "sign-up.html";
 	}
