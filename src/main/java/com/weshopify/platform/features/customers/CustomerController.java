@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -36,5 +37,16 @@ public class CustomerController {
 			model.addAttribute("message", message);
 		}
 		return "sign-up.html";
+	}
+	@RequestMapping(value="/login",method=RequestMethod.POST)
+	public String loginCustomer(CustomerBean customer, Model model) {
+		String userName = customer.getUserName();
+		String password = customer.getPassword();
+		boolean isLogin = StringUtils.hasText(userName) && StringUtils.hasText(password);
+		if(isLogin) {
+			return "dashboard.html";
+		}
+		model.addAttribute("message",isLogin);
+		return "home.html";
 	}
 }
